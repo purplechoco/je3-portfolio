@@ -47,13 +47,26 @@ async function run() {
   }
 
   const html = fs.readFileSync(targetHtml, "utf8");
+  const pattern = /(<textarea id="je3-portfolio-data"[^>]*>)([\s\S]*?)(<\/textarea>)/;
+  if (!pattern.test(html)) {
+    throw new Error("index.html이 옛날 버전이라 데이터 영역(je3-portfolio-data)이 없습니다. 최신 index.html을 한 번 업로드해 주세요!");
+  }
   const formattedJson = "\n" + JSON.stringify(parsed, null, 2) + "\n  ";
   const updated = html.replace(
-    /(<textarea id="je3-portfolio-data"[^>]*>)([\s\S]*?)(<\/textarea>)/,
+    pattern,
     (_, openTag, _oldBody, closeTag) => `${openTag}${formattedJson}${closeTag}`
   );
   fs.writeFileSync("index.html", updated, "utf8");
   console.log("Updated index.html successfully.");
+}
+
+  const formattedJson = "\n" + JSON.stringify(parsed, null, 2) + "\n  ";
+  const updated = html.replace(
+    dataTagRegex,
+    (_, openTag, _oldBody, closeTag) => `${openTag}${formattedJson}${closeTag}`
+  );
+  fs.writeFileSync("index.html", updated, "utf8");
+  console.log("Updated index.html successfully. Works count:", (parsed.selectedWorks || []).length);
 }
 
 run().catch((e) => {
