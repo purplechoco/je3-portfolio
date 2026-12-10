@@ -3092,6 +3092,16 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
     let defaultPortfolioData = null;
     let portfolioData = null;
     let isEditMode = false;
+
+    // 공개 사이트(github.io)에서는 편집 모드를 완전히 막습니다.
+    // 내 컴퓨터 파일이나 편집용 주소에서 열었을 때는 그대로 동작합니다.
+    // 나중에 내 도메인을 쓰면 아래 정규식에 도메인을 추가하세요. 예: /(^|\.)(github\.io|je3\.kr)$/
+    const IS_PUBLIC_VIEW = /(^|\.)github\.io$/.test(location.hostname);
+    if (IS_PUBLIC_VIEW) {
+      const hideEditStyle = document.createElement('style');
+      hideEditStyle.textContent = '#navEditToggleBtn, #mobileEditToggleBtn, #editToolbar { display: none !important; }';
+      document.head.appendChild(hideEditStyle);
+    }
     let worksStatusFilter = 'all';
     let worksStudioFilter = '전체';
     let creditsStatusFilter = 'all';
@@ -3978,6 +3988,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
     }
 
     function setEditMode(enabled) {
+      if (IS_PUBLIC_VIEW) return; // 공개 사이트에서는 단축키(Shift+E)·?edit=1 로도 못 켭니다
       isEditMode = !!enabled;
       document.body.classList.toggle('edit-mode', isEditMode);
       const navBtn = document.getElementById('navEditToggleBtn');
