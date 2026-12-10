@@ -60,15 +60,6 @@ async function run() {
   console.log("Updated index.html successfully.");
 }
 
-  const formattedJson = "\n" + JSON.stringify(parsed, null, 2) + "\n  ";
-  const updated = html.replace(
-    dataTagRegex,
-    (_, openTag, _oldBody, closeTag) => `${openTag}${formattedJson}${closeTag}`
-  );
-  fs.writeFileSync("index.html", updated, "utf8");
-  console.log("Updated index.html successfully. Works count:", (parsed.selectedWorks || []).length);
-}
-
 run().catch((e) => {
   console.error("Sync failed:", e.message);
   process.exit(1);
