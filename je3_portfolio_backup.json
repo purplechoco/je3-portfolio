@@ -86,8 +86,13 @@
       "studio": "재담미디어",
       "period": "",
       "status": "ongoing",
-      "keywords": [],
-      "link": "",
+      "keywords": [
+        "식자",
+        "스타일가이드",
+        "컷편집",
+        "검수"
+      ],
+      "link": "https://ridibooks.com/books/1746036130?srsltid=AY6E961HbLeC668alwV6GQvQr0jjhePg0oBbXWiQEFD3uwt0lJ-QbtcP",
       "sampleImages": [],
       "coverImage": "",
       "gradient": "from-[#2D243B] via-[#4A3B63] to-[#181321]"
