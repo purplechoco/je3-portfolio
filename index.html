@@ -158,7 +158,7 @@
   <!-- ==================== Embedded Portfolio Data (Single Source of Truth) ==================== -->
   <textarea id="je3-portfolio-data" class="hidden" aria-hidden="true" readonly="">
 {
-  "updatedAt": 1797334606541,
+  "updatedAt": 1797334775249,
   "hero": {
     "eyebrow": "Portfolio · 웹툰 식자 · 후보정 · 검수 · EPUB",
     "name": "J E 3",
@@ -1539,7 +1539,7 @@
           <a href="#skills" class="nav-link hover:text-accent dark:hover:text-accent-dark transition-colors py-1">역량</a>
           <a href="#approach" class="nav-link hover:text-accent dark:hover:text-accent-dark transition-colors py-1">작업 방식</a>
           <a href="#epub" class="nav-link hover:text-accent dark:hover:text-accent-dark transition-colors py-1">이펍</a>
-          <a href="#credits" class="nav-link hover:text-accent dark:hover:text-accent-dark transition-colors py-1 active">참여 웹툰</a>
+          <a href="#credits" class="nav-link hover:text-accent dark:hover:text-accent-dark transition-colors py-1">참여 웹툰</a>
         </nav>
 
         <div class="flex items-center gap-2">
@@ -2318,20 +2318,20 @@
   <div id="textEditorModal" class="fixed inset-0 z-[55] items-center justify-center p-4 bg-black/65 backdrop-blur-sm hidden" role="dialog" aria-modal="true">
     <div class="modal-reveal w-full max-w-lg bg-white dark:bg-paper-darkCard border border-zinc-200 dark:border-zinc-800 rounded-2xl shadow-2xl overflow-hidden">
       <div class="flex items-center justify-between px-6 py-4 border-b border-zinc-100 dark:border-zinc-800">
-        <h3 id="textEditorModalTitle" class="text-base font-bold text-ink-primary dark:text-white">이펍 · 출판 내용 수정</h3>
+        <h3 id="textEditorModalTitle" class="text-base font-bold text-ink-primary dark:text-white">공개 사이트 + 구글 드라이브 원클릭 연동 설정</h3>
         <button type="button" data-close-editor="textEditorModal" class="p-1.5 rounded-lg text-zinc-400 hover:text-ink-primary dark:hover:text-white">✕</button>
       </div>
       <form id="textEditorForm" class="p-6 space-y-4 text-sm">
-        <input id="teMode" type="hidden" value="epub">
+        <input id="teMode" type="hidden" value="gdriveWebhook">
         <div>
-          <label id="teLabel1" class="block text-xs font-bold text-ink-secondary dark:text-zinc-300 mb-1">본문 설명</label>
-          <textarea id="teInput1" rows="3" class="w-full px-3.5 py-2 rounded-xl bg-paper-bg dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700 focus:outline-none focus:border-accent" required=""></textarea>
+          <label id="teLabel1" class="block text-xs font-bold text-ink-secondary dark:text-zinc-300 mb-1">1. Google Apps Script 웹 앱 URL (구글 드라이브 저장용)</label>
+          <textarea id="teInput1" rows="3" class="w-full px-3.5 py-2 rounded-xl bg-paper-bg dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700 focus:outline-none focus:border-accent"></textarea>
         </div>
         <div id="teField2Wrap" class="">
-          <label id="teLabel2" class="block text-xs font-bold text-ink-secondary dark:text-zinc-300 mb-1">하단 안내 문구</label>
+          <label id="teLabel2" class="block text-xs font-bold text-ink-secondary dark:text-zinc-300 mb-1">2. 깃허브 저장소 (아이디/저장소명 · 기본값: purplechoco/je3-portfolio)</label>
           <textarea id="teInput2" rows="2" class="w-full px-3.5 py-2 rounded-xl bg-paper-bg dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700 focus:outline-none focus:border-accent"></textarea>
         </div>
-        <div id="teField3Wrap" class="hidden">
+        <div id="teField3Wrap" class="">
           <label id="teLabel3" class="block text-xs font-bold text-ink-secondary dark:text-zinc-300 mb-1">3. 깃허브 Personal Access Token (ghp_... 또는 github_pat_...)</label>
           <input id="teInput3" type="password" autocomplete="off" class="w-full px-3.5 py-2 rounded-xl bg-paper-bg dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700 focus:outline-none focus:border-accent">
         </div>
@@ -2359,7 +2359,7 @@
   <div id="toastContainer" class="fixed bottom-5 right-5 z-[75] max-w-sm w-[calc(100%-2.5rem)] sm:w-auto hidden">
     <div class="toast-slide-in px-4 py-3 rounded-2xl bg-ink-primary dark:bg-zinc-900 text-white border border-zinc-700/80 shadow-2xl flex items-start gap-2.5 text-xs sm:text-[13px] leading-relaxed">
       <span class="mt-1 w-2 h-2 rounded-full bg-accent-dark shrink-0"></span>
-      <span id="toastText">GitHub의 최신본을 불러왔어요.</span>
+      <span id="toastText">PC 저장 · Drive 백업 ✓ / GitHub 게시 실패: GitHub HTTP 500 (자동 재시도 예정)</span>
     </div>
   </div>
 
